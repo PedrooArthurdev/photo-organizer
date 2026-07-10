@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { ArrowLeft, Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -22,6 +22,10 @@ export default function AlbumPage() {
   const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null)
   const [showEdit, setShowEdit] = useState(false)
   const [albumName, setAlbumName] = useState(album?.name ?? '')
+
+  useEffect(() => {
+    if (album?.name) setAlbumName(album.name)
+  }, [album?.name])
 
   if (!album) {
     return (

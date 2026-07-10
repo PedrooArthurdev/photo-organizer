@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -15,6 +15,10 @@ interface AlbumModalProps {
 
 export default function AlbumModal({ open, onClose, onSave, initialName = '', title = 'Novo Álbum' }: AlbumModalProps) {
   const [name, setName] = useState(initialName)
+
+  useEffect(() => {
+    if (open) setName(initialName)
+  }, [open, initialName])
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
