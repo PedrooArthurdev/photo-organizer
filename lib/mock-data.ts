@@ -1,4 +1,3 @@
-// lib/mock-data.ts
 import type { Photo, Album, Tag, DetectedPerson } from '@/types'
 
 export const MOCK_TAGS: Tag[] = [
@@ -16,6 +15,13 @@ export const MOCK_PEOPLE: DetectedPerson[] = [
   { id: 'p3', user_id: 'u1', label: 'Pessoa C', thumbnail_path: 'https://i.pravatar.cc/80?img=3' },
 ]
 
+// Defined early so MOCK_PHOTOS can reference them inline
+const ALBUMS_BASE = [
+  { id: 'a1', user_id: 'u1', name: 'Férias 2024', cover_photo_id: 'photo-1', created_at: '2024-01-01T00:00:00Z', photo_count: 8 },
+  { id: 'a2', user_id: 'u1', name: 'Família',     cover_photo_id: 'photo-5', created_at: '2024-03-15T00:00:00Z', photo_count: 6 },
+  { id: 'a3', user_id: 'u1', name: 'Natureza',    cover_photo_id: 'photo-3', created_at: '2024-06-20T00:00:00Z', photo_count: 10 },
+]
+
 export const MOCK_PHOTOS: Photo[] = Array.from({ length: 24 }, (_, i) => {
   const id = `photo-${i + 1}`
   const width = [800, 1200, 900, 1000, 800, 1100][i % 6]
@@ -31,6 +37,9 @@ export const MOCK_PHOTOS: Photo[] = Array.from({ length: 24 }, (_, i) => {
     'Animal de estimação dormindo em um sofá aconchegante',
   ]
 
+  const albumIndex = i < 8 ? 0 : i < 14 ? 1 : 2
+  const album: Album = { ...ALBUMS_BASE[albumIndex], cover_photo: undefined }
+
   return {
     id,
     user_id: 'u1',
@@ -45,45 +54,18 @@ export const MOCK_PHOTOS: Photo[] = Array.from({ length: 24 }, (_, i) => {
     ai_description: descriptions[i % descriptions.length],
     ai_location_type: locationTypes[i % locationTypes.length],
     ai_processed_at: new Date().toISOString(),
-    tags: i % 3 === 0 ? [MOCK_TAGS[i % MOCK_TAGS.length]] : i % 2 === 0 ? [MOCK_TAGS[i % MOCK_TAGS.length], MOCK_TAGS[(i + 1) % MOCK_TAGS.length]] : [],
-    albums: [],
+    tags: i % 3 === 0
+      ? [MOCK_TAGS[i % MOCK_TAGS.length]]
+      : i % 2 === 0
+        ? [MOCK_TAGS[i % MOCK_TAGS.length], MOCK_TAGS[(i + 1) % MOCK_TAGS.length]]
+        : [],
+    albums: [album],
     people: i % 4 === 0 ? [MOCK_PEOPLE[i % MOCK_PEOPLE.length]] : [],
   }
 })
 
 export const MOCK_ALBUMS: Album[] = [
-  {
-    id: 'a1',
-    user_id: 'u1',
-    name: 'Férias 2024',
-    cover_photo_id: 'photo-1',
-    cover_photo: MOCK_PHOTOS[0],
-    created_at: '2024-01-01T00:00:00Z',
-    photo_count: 8,
-  },
-  {
-    id: 'a2',
-    user_id: 'u1',
-    name: 'Família',
-    cover_photo_id: 'photo-5',
-    cover_photo: MOCK_PHOTOS[4],
-    created_at: '2024-03-15T00:00:00Z',
-    photo_count: 6,
-  },
-  {
-    id: 'a3',
-    user_id: 'u1',
-    name: 'Natureza',
-    cover_photo_id: 'photo-3',
-    cover_photo: MOCK_PHOTOS[2],
-    created_at: '2024-06-20T00:00:00Z',
-    photo_count: 10,
-  },
+  { ...ALBUMS_BASE[0], cover_photo: MOCK_PHOTOS[0] },
+  { ...ALBUMS_BASE[1], cover_photo: MOCK_PHOTOS[4] },
+  { ...ALBUMS_BASE[2], cover_photo: MOCK_PHOTOS[2] },
 ]
-
-// Associar fotos aos álbuns nos dados mockados
-MOCK_PHOTOS.forEach((photo, i) => {
-  if (i < 8) photo.albums = [MOCK_ALBUMS[0]]
-  else if (i < 14) photo.albums = [MOCK_ALBUMS[1]]
-  else if (i < 24) photo.albums = [MOCK_ALBUMS[2]]
-})
