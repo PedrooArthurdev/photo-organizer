@@ -16,7 +16,7 @@ export default function TopBar({ title }: TopBarProps) {
 
   function handleSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const q = (e.currentTarget.elements.namedItem('q') as HTMLInputElement).value
+    const q = (new FormData(e.currentTarget).get('q') as string) ?? ''
     if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`)
   }
 

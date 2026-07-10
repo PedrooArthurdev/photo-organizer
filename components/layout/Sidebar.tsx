@@ -1,13 +1,20 @@
 'use client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import type { ComponentType } from 'react'
 import { Images, BookImage, Search, LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { mockSignOut } from '@/lib/mock-auth'
 import { toast } from 'sonner'
 
-const NAV_ITEMS = [
+interface NavItem {
+  href: string
+  label: string
+  icon: ComponentType<{ className?: string }>
+}
+
+const NAV_ITEMS: NavItem[] = [
   { href: '/gallery', label: 'Galeria', icon: Images },
   { href: '/albums', label: 'Álbuns', icon: BookImage },
   { href: '/search', label: 'Busca', icon: Search },
