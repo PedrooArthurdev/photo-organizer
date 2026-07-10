@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import TopBar from '@/components/layout/TopBar'
@@ -23,10 +23,10 @@ export default function GalleryPage() {
     setShowUpload(false)
   }
 
-  const galleryProps = {
+  const galleryProps = useMemo(() => ({
     photos,
     onPhotoClick: setSelectedPhoto,
-  }
+  }), [photos])
 
   return (
     <div className="flex flex-col h-screen">
