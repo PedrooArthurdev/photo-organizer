@@ -33,7 +33,7 @@ export default function TimelineView({ photos, onPhotoClick }: TimelineViewProps
             <span className="text-xs text-muted-foreground">{monthPhotos.length} foto{monthPhotos.length > 1 ? 's' : ''}</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-            {(monthPhotos as Photo[]).map(photo => (
+            {monthPhotos.map(photo => (
               <PhotoCard key={photo.id} photo={photo} onClick={onPhotoClick} />
             ))}
           </div>

@@ -12,6 +12,7 @@ export default function MasonryGrid({ photos, onPhotoClick, columns = 3 }: Mason
     return (
       <div className="flex flex-col items-center justify-center py-24 text-muted-foreground">
         <p className="text-lg">Nenhuma foto encontrada</p>
+        <p className="text-sm mt-1">Faça upload de fotos para começar</p>
       </div>
     )
   }

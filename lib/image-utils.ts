@@ -24,8 +24,8 @@ export function getLocationLabel(type: string | null): string {
   return LOCATION_LABELS[type] ?? 'Local desconhecido'
 }
 
-export function groupPhotosByMonth(photos: { taken_at: string; [key: string]: unknown }[]) {
-  return photos.reduce<Record<string, typeof photos>>((acc, photo) => {
+export function groupPhotosByMonth<T extends { taken_at: string }>(photos: T[]): Record<string, T[]> {
+  return photos.reduce<Record<string, T[]>>((acc, photo) => {
     const key = photo.taken_at.slice(0, 7) // "YYYY-MM"
     if (!acc[key]) acc[key] = []
     acc[key].push(photo)
