@@ -1,5 +1,5 @@
 'use client'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
@@ -16,8 +16,15 @@ export default function TagInput({ value, suggestions, onChange, placeholder = '
   const [inputVal, setInputVal] = useState('')
   const [showSugg, setShowSugg] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const filtered = suggestions.filter(s => s.toLowerCase().includes(inputVal.toLowerCase()) && !value.includes(s))
+
+  useEffect(() => {
+    return () => {
+      if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current)
+    }
+  }, [])
 
   function addTag(tag: string) {
     const trimmed = tag.trim().toLowerCase()
@@ -59,8 +66,16 @@ export default function TagInput({ value, suggestions, onChange, placeholder = '
           value={inputVal}
           onChange={e => { setInputVal(e.target.value); setShowSugg(true) }}
           onKeyDown={handleKeyDown}
-          onFocus={() => setShowSugg(true)}
-          onBlur={() => setTimeout(() => setShowSugg(false), 150)}
+          onFocus={() => {
+            if (blurTimeoutRef.current) {
+              clearTimeout(blurTimeoutRef.current)
+              blurTimeoutRef.current = null
+            }
+            setShowSugg(true)
+          }}
+          onBlur={() => {
+            blurTimeoutRef.current = setTimeout(() => setShowSugg(false), 150)
+          }}
           placeholder={value.length === 0 ? placeholder : ''}
           className="border-0 p-0 h-auto flex-1 min-w-24 focus-visible:ring-0 bg-transparent"
         />

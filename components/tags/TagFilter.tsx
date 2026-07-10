@@ -1,7 +1,6 @@
 'use client'
 import { Badge } from '@/components/ui/badge'
 import type { Tag } from '@/types'
-import { cn } from '@/lib/utils'
 
 interface TagFilterProps {
   tags: Tag[]
