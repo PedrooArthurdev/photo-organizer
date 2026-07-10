@@ -89,7 +89,7 @@ export default function PhotoViewer({ photo, photos, onClose, onNavigate }: Phot
               <div className="flex gap-2 flex-wrap">
                 {photo.people.map(person => (
                   <div key={person.id} className="flex items-center gap-2">
-                    <img src={person.thumbnail_path} alt={person.label} className="w-8 h-8 rounded-full object-cover" />
+                    <Image src={person.thumbnail_path} alt={person.label} width={32} height={32} className="rounded-full object-cover" />
                     <span className="text-xs text-white/70">{person.label}</span>
                   </div>
                 ))}

@@ -22,8 +22,9 @@ export default function DropZone({ onClose, onUploadComplete }: DropZoneProps) {
   const blobUrlsRef = useRef<string[]>([])
 
   useEffect(() => {
+    const urls = blobUrlsRef.current
     return () => {
-      blobUrlsRef.current.forEach(url => URL.revokeObjectURL(url))
+      urls.forEach(url => URL.revokeObjectURL(url))
     }
   }, [])
 
