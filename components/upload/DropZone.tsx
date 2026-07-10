@@ -1,5 +1,5 @@
 'use client'
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef, useEffect } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -19,6 +19,13 @@ const MAX_SIZE = 20 * 1024 * 1024
 export default function DropZone({ onClose, onUploadComplete }: DropZoneProps) {
   const [items, setItems] = useState<UploadItem[]>([])
   const [uploading, setUploading] = useState(false)
+  const blobUrlsRef = useRef<string[]>([])
+
+  useEffect(() => {
+    return () => {
+      blobUrlsRef.current.forEach(url => URL.revokeObjectURL(url))
+    }
+  }, [])
 
   const onDrop = useCallback((accepted: File[]) => {
     setItems(accepted.map(file => ({ file, progress: 0, status: 'pending' as const })))
@@ -48,6 +55,7 @@ export default function DropZone({ onClose, onUploadComplete }: DropZoneProps) {
       }
 
       const preview = URL.createObjectURL(items[i].file)
+      blobUrlsRef.current.push(preview)
       newPhotos.push({
         id: `upload-${Date.now()}-${i}`,
         user_id: 'u1',

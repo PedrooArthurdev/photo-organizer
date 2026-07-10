@@ -10,7 +10,7 @@ export default function UploadProgress({ items }: UploadProgressProps) {
   return (
     <div className="space-y-2 max-h-48 overflow-y-auto">
       {items.map((item, i) => (
-        <div key={i} className="flex items-center gap-3">
+        <div key={`${item.file.name}-${item.file.size}-${i}`} className="flex items-center gap-3">
           {item.status === 'done' && <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />}
           {item.status === 'error' && <XCircle className="w-4 h-4 text-destructive flex-shrink-0" />}
           {(item.status === 'uploading' || item.status === 'pending') && (
