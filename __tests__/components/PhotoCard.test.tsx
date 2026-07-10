@@ -12,7 +12,8 @@ test('renderiza o filename da foto', () => {
 test('chama onClick quando clicado', () => {
   const onClick = jest.fn()
   render(<PhotoCard photo={photo} onClick={onClick} />)
-  fireEvent.click(screen.getByRole('img'))
+  const container = screen.getByRole('img').closest('div')!
+  fireEvent.click(container)
   expect(onClick).toHaveBeenCalledWith(photo)
 })
 

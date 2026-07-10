@@ -20,7 +20,7 @@ export default function PhotoCard({ photo, onClick, className }: PhotoCardProps)
       transition={{ duration: 0.2 }}
       onClick={() => onClick?.(photo)}
     >
-      <div className="relative w-full" style={{ paddingBottom: `${(photo.height / photo.width) * 100}%` }}>
+      <div className="relative w-full" style={{ paddingBottom: photo.width > 0 ? `${(photo.height / photo.width) * 100}%` : '75%' }}>
         <Image
           src={photo.thumbnail_path}
           alt={photo.filename}
