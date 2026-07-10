@@ -15,7 +15,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('password123')
   const [loading, setLoading] = useState(false)
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     const user = mockSignIn(email, password)

@@ -15,12 +15,16 @@ export default function RegisterPage() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
-    mockSignUp(email, password)
-    toast.success('Conta criada! Bem-vindo ao Photo Organizer.')
-    router.push('/gallery')
+    const user = mockSignUp(email, password)
+    if (user) {
+      toast.success('Conta criada! Bem-vindo ao Photo Organizer.')
+      router.push('/gallery')
+    } else {
+      toast.error('Erro ao criar conta. Tente novamente.')
+    }
     setLoading(false)
   }
 
